@@ -18,24 +18,56 @@
       <section class="board">
         <div id="todo" class="task-column ">
           <div class="heading">
-            <div class="left">To Do</div>
-            <div  class="right">Count:</div>
-          </div>
-         
-          </div>
+              <div class="left">To Do</div>
+              <div  class="right">Count:</div>
+              <div class="option">
+                  <button class="option-toggle">option</button>
+                  <div class="column-popup modal">
+                      <div class="bg popup-bg"></div>
+                      <div class="center">
+                          <button class="popup-edit-column btn">Edit Column</button>
+                          <button class="popup-delete-column btn">Delete Column</button>
+                      </div>
+                  </div>
+              </div>
+        </div> 
         </div>
+
+
+
         <div id="progress" class="task-column">
           <div class="heading">
             <div class="left">In Progress</div>
             <div class="right">Count:</div>
+            <div class="option">
+                <button class="option-toggle">option</button>
+                <div class="column-popup modal">
+                    <div class="bg popup-bg"></div>
+                    <div class="center">
+                        <button class="popup-edit-column btn">Edit Column</button>
+                        <button class="popup-delete-column btn">Delete Column</button>
+                    </div>
+                </div>
+            </div>
           </div>
-          
         </div>
+
+
+
         <div id="done" class="task-column">
           <div class="heading">
             <div class="left">Done</div>
             <div class="right">Count:</div>
-          </div>
+            <div class="option">
+                <button class="option-toggle">option</button>
+                <div class="column-popup modal">
+                    <div class="bg popup-bg"></div>
+                    <div class="center">
+                        <button class="popup-edit-column btn">Edit Column</button>
+                        <button class="popup-delete-column btn">Delete Column</button>
+                    </div>
+                </div>
+            </div>
           
         </div>
       </section>
@@ -43,7 +75,14 @@
 
 
 
-
+    <div  id="modalC" class="modalC add-new-task">
+        <div  id="modalC-bg" class="bg"></div>
+        <div class="center">
+             <h2>Add New Column</h2>
+            <input type="text"  id="column-title" placeholder="Column Title" />
+            <button id="add-column-btn" class="btn">Add Column</button>
+        </div>
+    </div>
     
     <div  id="modal" class="modal add-new-task">
         <div  id="modal-bg" class="bg"></div>
@@ -54,6 +93,18 @@
             <button id="add-task-btn" class="btn">Add Task</button>
         </div>
     </div>
+
+
+      <div  id="modalD" class="modalD add-new-task">
+        <div  id="modalD-bg" class="bg"></div>
+        <div class="center">
+             <h2>Edit Task</h2>
+            <input type="text"  id="D-task-title" placeholder="Task Title" />
+            <textarea id="D-task-description" placeholder="Task Description"></textarea>
+            <button id="edit-task-btn" class="btn">Save Changes</button>
+        </div>
+    </div>
+
   </body>
   <script src="kanban.js"></script>
 </html>
