@@ -1,4 +1,5 @@
 const todo = document.getElementById('todo');
+const todo = document.getElementById('todo');
 const inProgress = document.getElementById('progress');
 const done = document.getElementById('done');
 
@@ -22,6 +23,8 @@ let draggedTask = null;
 let currentEditingTask = null;
 let currentColumnForAddTask = null;
 
+
+// Function to create a new column element with the given title and optional ID
 function createColumnElement(columnTitle, columnId = `column-${Date.now()}`) {
     const column = document.createElement('div');
     column.classList.add('task-column');
@@ -48,11 +51,26 @@ function createColumnElement(columnTitle, columnId = `column-${Date.now()}`) {
 
     return column;
 }
+// Function to get all column elements
 
 function getColumns() {
     return Array.from(document.querySelectorAll('.task-column'));
 }
 
+
+
+// Function to update the task count displayed in the column header
+function updateColumnCount(column) {
+    const count = column.querySelectorAll('.task').length;
+    const countElement = column.querySelector('.heading .right');
+
+    if (countElement) {
+        countElement.textContent = `Count: ${count}`;
+    }
+}
+
+
+// Function to create a new task element with the given title and description
 function createTaskElement(taskTitle, taskDescription) {
     const task = document.createElement('div');
     task.classList.add('task');
@@ -90,6 +108,9 @@ function createTaskElement(taskTitle, taskDescription) {
     return task;
 }
 
+
+
+// Save the current state of tasks and columns to localStorage
 function saveTasks() {
     const data = {
         columns: getColumns().map(col => ({
@@ -105,6 +126,9 @@ function saveTasks() {
     localStorage.setItem('taskData', JSON.stringify(data));
 }
 
+
+
+// Load tasks from localStorage and populate the board
 function loadTasks() {
     const storedData = localStorage.getItem('taskData');
     const columns = getColumns();
@@ -157,16 +181,7 @@ function loadTasks() {
 loadTasks();
 
 
-
-
-function updateColumnCount(column) {
-    const count = column.querySelectorAll('.task').length;
-    const countElement = column.querySelector('.heading .right');
-
-    if (countElement) {
-        countElement.textContent = `Count: ${count}`;
-    }
-}
+//
 
 tasks.forEach(task =>{
     task.addEventListener("dragstart",(e)=>{   
@@ -215,8 +230,6 @@ function  alAllowDropAndDragover (column){
 alAllowDropAndDragover(todo);
 alAllowDropAndDragover(inProgress);
 alAllowDropAndDragover(done);
-
-
 
 
 
